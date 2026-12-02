@@ -1,0 +1,60 @@
+@if (loading()) {
+  <section class="detail-state">
+    <span class="loading-orbit" aria-hidden="true"></span>
+    <h1>Encontrando seu destino…</h1>
+    <p>Buscando informações locais e previsão do tempo.</p>
+  </section>
+} @else if (errorMessage(); as message) {
+  <section class="detail-state">
+    <span class="eyebrow">DESTINO NÃO ENCONTRADO</span>
+    <h1>Vamos tentar outro lugar?</h1>
+    <p>{{ message }}</p>
+    <a class="button button-primary" routerLink="/destinos">Explorar destinos</a>
+  </section>
+} @else if (destination(); as place) {
+  <section class="detail-cover" [style.background-image]="'linear-gradient(90deg, rgba(28, 16, 54, .82), rgba(28, 16, 54, .12)), url(' + place.image + ')'">
+    <div class="detail-cover-content">
+      <a routerLink="/destinos" class="back-link">← Todos os destinos</a>
+      <span class="hero-kicker">{{ place.region }} · {{ place.country }}</span>
+      <h1>{{ place.name }}</h1>
+      <p>{{ place.description }}</p>
+      @if (forecast(); as weather) {
+        <div class="current-weather">
+          <span class="current-weather-icon" aria-hidden="true">{{ weatherIcon(weather.current.weatherCode) }}</span>
+          <strong>{{ weather.current.temperature | number: '1.0-0' }}°</strong>
+          <span>sensação de {{ weather.current.feelsLike | number: '1.0-0' }}° · vento {{ weather.current.windSpeed | number: '1.0-0' }} km/h</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section-shell detail-layout">
+    <div class="detail-main">
+      @if (forecast(); as weather) {
+        <app-weather-panel [days]="weather.days" />
+      }
+      <article class="culture-card">
+        <span class="eyebrow">CONHEÇA O LUGAR</span>
+        <h2>Um pouco da cultura local</h2>
+        <p>{{ place.culture }}</p>
+        <h3>Não deixe de conhecer</h3>
+        <ul class="attraction-list">
+          @for (attraction of place.attractions; track attraction) {
+            <li><span aria-hidden="true">✦</span>{{ attraction }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+    <aside class="detail-sidebar">
+      <span class="eyebrow">ANTES DE EMBARCAR</span>
+      <h2>Informações úteis</h2>
+      <div class="travel-fact"><span>Melhor época</span><strong>{{ place.bestSeason }}</strong></div>
+      <div class="travel-fact"><span>Idioma</span><strong>{{ place.language }}</strong></div>
+      <div class="travel-fact"><span>Moeda</span><strong>{{ place.currency }}</strong></div>
+      @if (forecast(); as weather) {
+        <div class="travel-fact"><span>Umidade agora</span><strong>{{ weather.current.humidity }}%</strong></div>
+      }
+      <p class="sidebar-note">O clima pode mudar. Confira as fontes e alertas locais antes de sair.</p>
+    </aside>
+  </section>
+}

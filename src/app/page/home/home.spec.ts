@@ -1,5 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { EMPTY } from 'rxjs';
 import { Home } from './home';
+import { WeatherService } from '../../lib/weather';
 
 describe('Home', () => {
   let component: Home;
@@ -8,6 +11,10 @@ describe('Home', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Home],
+      providers: [
+        provideRouter([]),
+        { provide: WeatherService, useValue: { forecast: () => EMPTY } },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Home);

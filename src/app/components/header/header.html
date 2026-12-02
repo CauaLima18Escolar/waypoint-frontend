@@ -1,1 +1,25 @@
-<p>header works!</p>
+<header class="site-header">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4">
+    <a class="brand" routerLink="/" aria-label="Waypoint, página inicial">
+      <span class="brand-mark">W</span>
+      <span>Waypoint</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Alternar menu"
+      (click)="menuOpen = !menuOpen"
+    >
+      <span></span><span></span>
+    </button>
+
+    <nav class="site-nav" [class.site-nav-open]="menuOpen" aria-label="Navegação principal">
+      <a routerLink="/" routerLinkActive="nav-active" [routerLinkActiveOptions]="{ exact: true }" (click)="menuOpen = false">Início</a>
+      <a routerLink="/destinos" routerLinkActive="nav-active" (click)="menuOpen = false">Destinos</a>
+      <a routerLink="/sobre" routerLinkActive="nav-active" (click)="menuOpen = false">Sobre nós</a>
+      <app-search-bar class="header-search" inputId="header-destination-search" />
+    </nav>
+  </div>
+</header>
