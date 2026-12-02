@@ -41,8 +41,8 @@ export interface TripAssessment {
 
 export const TRIP_TYPES: { id: TripType; label: string }[] = [
   { id: 'beach', label: 'Praia' },
-  { id: 'road-trip', label: 'Road trip' },
-  { id: 'camping', label: 'Camping' },
+  { id: 'road-trip', label: 'Viagem de carro' },
+  { id: 'camping', label: 'Acampamento' },
   { id: 'hiking', label: 'Trilha' },
   { id: 'city-tour', label: 'Passeio urbano' },
   { id: 'outdoor-sports', label: 'Esportes ao ar livre' },

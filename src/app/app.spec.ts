@@ -28,6 +28,6 @@ describe('App', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Your next adventure starts here');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Sua próxima aventura começa aqui');
   });
 });

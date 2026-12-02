@@ -14,7 +14,7 @@ export class Home {
   protected readonly destinations = DESTINATIONS.slice(0, 3);
   protected readonly features = [
     { icon: '☼', title: 'Clima em tempo real', description: 'Temperatura e previsão local para você viajar bem preparado.' },
-    { icon: '◉', title: 'Weather Checker', description: 'Uma análise inteligente feita para o seu tipo de viagem.' },
+    { icon: '◉', title: 'Verificador do clima', description: 'Uma análise inteligente feita para o seu tipo de viagem.' },
     { icon: '✦', title: 'Inspiração selecionada', description: 'Lugares especiais para encontrar sua próxima aventura.' },
   ];
 }

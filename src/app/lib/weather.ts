@@ -43,7 +43,7 @@ export class WeatherService {
     const params = new HttpParams()
       .set('name', query)
       .set('count', 1)
-      .set('language', 'en')
+      .set('language', 'pt')
       .set('format', 'json');
 
     return this.http
