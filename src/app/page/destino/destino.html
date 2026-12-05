@@ -37,12 +37,7 @@
         <span class="eyebrow">CONHEÇA O LUGAR</span>
         <h2>Um pouco da cultura local</h2>
         <p>{{ place.culture }}</p>
-        <h3>Não deixe de conhecer</h3>
-        <ul class="attraction-list">
-          @for (attraction of place.attractions; track attraction) {
-            <li><span aria-hidden="true">✦</span>{{ attraction }}</li>
-          }
-        </ul>
+        <app-card-atividade [attractions]="place.attractions" />
       </article>
     </div>
     <aside class="detail-sidebar">

@@ -4,12 +4,13 @@ import { DecimalPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 import { WeatherPanel } from '../../components/weather-panel/weather-panel';
+import { CardAtividade } from '../../components/card-atividade/card-atividade';
 import { DESTINATIONS } from '../../lib/destinations';
 import { CityLocation, Destination, WeatherForecast } from '../../lib/models';
 import { WeatherService } from '../../lib/weather';
 
 @Component({
-  imports: [DecimalPipe, RouterLink, WeatherPanel],
+  imports: [DecimalPipe, RouterLink, WeatherPanel, CardAtividade],
   selector: 'app-destino',
   styleUrl: './destino.css',
   templateUrl: './destino.html',

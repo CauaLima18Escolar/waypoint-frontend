@@ -1,1 +1,13 @@
-<p>Atividades</p>
+<article class="activity-card">
+  <span class="eyebrow">ATIVIDADES</span>
+  <h3>Não deixe de conhecer</h3>
+  @if (attractions.length) {
+    <ul class="attraction-list">
+      @for (attraction of attractions; track attraction) {
+        <li><span aria-hidden="true">✦</span>{{ attraction }}</li>
+      }
+    </ul>
+  } @else {
+    <p>Nenhuma atividade cadastrada para este destino.</p>
+  }
+</article>
