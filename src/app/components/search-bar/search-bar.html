@@ -1,0 +1,13 @@
+<form class="search-form" (ngSubmit)="search()">
+  <label class="sr-only" [for]="inputId">Pesquisar destino</label>
+  <span class="search-icon" aria-hidden="true">⌕</span>
+  <input
+    name="destination"
+    [id]="inputId"
+    type="search"
+    [(ngModel)]="query"
+    placeholder="Para onde você vai?"
+    autocomplete="off"
+  />
+  <button type="submit" aria-label="Buscar destino">Buscar</button>
+</form>

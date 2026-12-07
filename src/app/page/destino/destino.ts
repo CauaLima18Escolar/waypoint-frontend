@@ -1,0 +1,105 @@
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { DecimalPipe } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { firstValueFrom } from 'rxjs';
+import { WeatherPanel } from '../../components/weather-panel/weather-panel';
+import { CardAtividade } from '../../components/card-atividade/card-atividade';
+import { DESTINATIONS } from '../../lib/destinations';
+import { CityLocation, Destination, WeatherForecast } from '../../lib/models';
+import { WeatherService } from '../../lib/weather';
+
+@Component({
+  imports: [DecimalPipe, RouterLink, WeatherPanel, CardAtividade],
+  selector: 'app-destino',
+  styleUrl: './destino.css',
+  templateUrl: './destino.html',
+})
+export class Destino implements OnInit {
+  protected readonly destination = signal<Destination | null>(null);
+  protected readonly forecast = signal<WeatherForecast | null>(null);
+  protected readonly loading = signal(true);
+  protected readonly errorMessage = signal('');
+
+  private readonly route = inject(ActivatedRoute);
+  private readonly weatherService = inject(WeatherService);
+  private readonly destroyRef = inject(DestroyRef);
+  private loadSequence = 0;
+
+  ngOnInit(): void {
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      void this.loadDestination(params.get('slug') ?? '');
+    });
+  }
+
+  private async loadDestination(slug: string): Promise<void> {
+    const sequence = ++this.loadSequence;
+    this.loading.set(true);
+    this.destination.set(null);
+    this.forecast.set(null);
+    this.errorMessage.set('');
+
+    try {
+      const curated = DESTINATIONS.find((item) => item.slug === slug.toLocaleLowerCase());
+      let destination: Destination;
+      if (curated) {
+        destination = curated;
+      } else {
+        const query = slug.replace(/-/g, ' ').trim();
+        const location = await firstValueFrom(this.weatherService.searchCity(query));
+        if (!location) {
+          if (sequence === this.loadSequence) {
+            this.errorMessage.set(`Não encontramos “${query}”. Confira o nome da cidade e tente novamente.`);
+            this.loading.set(false);
+          }
+          return;
+        }
+        destination = this.createCityDestination(location);
+      }
+
+      const forecast = await firstValueFrom(
+        this.weatherService.forecast(destination.latitude, destination.longitude),
+      );
+      if (sequence !== this.loadSequence) return;
+      this.destination.set(destination);
+      this.forecast.set(forecast);
+      this.loading.set(false);
+    } catch (error: unknown) {
+      if (sequence !== this.loadSequence) return;
+      this.loading.set(false);
+      this.errorMessage.set(
+        error instanceof Error
+          ? `Não foi possível carregar a previsão agora. ${error.message}`
+          : 'Não foi possível carregar a previsão agora. Tente novamente em instantes.',
+      );
+    }
+  }
+
+  private createCityDestination(location: CityLocation): Destination {
+    return {
+      slug: location.name.toLocaleLowerCase().replace(/\s+/g, '-'),
+      name: location.name,
+      country: location.country,
+      region: 'Destino global',
+      latitude: location.latitude,
+      longitude: location.longitude,
+      image: 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1800&q=85',
+      description: `Descubra ${location.name} e planeje sua viagem com uma previsão local atualizada.`,
+      culture: 'Explore a cidade com curiosidade, respeite os costumes locais e peça recomendações a quem vive por aqui.',
+      attractions: ['Explore o centro da cidade', 'Conheça os mercados locais', 'Descubra os bairros a pé'],
+      bestSeason: 'Consulte a previsão e as condições sazonais locais',
+      language: 'Consulte informações locais',
+      currency: 'Consulte informações locais',
+    };
+  }
+
+  protected weatherIcon(code: number): string {
+    if (code === 0) return '☀️';
+    if (code <= 3) return '🌤️';
+    if (code <= 48) return '🌫️';
+    if (code <= 67 || (code >= 80 && code <= 82)) return '🌧️';
+    if (code <= 77) return '❄️';
+    if (code >= 95) return '⛈️';
+    return '🌦️';
+  }
+}

@@ -1,0 +1,17 @@
+<section class="page-hero">
+  <span class="eyebrow">ESCOLHA SEU PRÓXIMO CENÁRIO</span>
+  <h1>Destinos que ficam<br />com você.</h1>
+  <p>Inspiração para viajar — com o clima local sempre por perto.</p>
+</section>
+
+<section class="section-shell destinations-section gallery-section">
+  <div class="gallery-meta">
+    <span>{{ destinations.length }} destinos selecionados</span>
+    <span>Temperatura e previsão atualizadas ao vivo</span>
+  </div>
+  <div class="destination-grid">
+    @for (destination of destinations; track destination.slug) {
+      <app-card-com-foto [destination]="destination" />
+    }
+  </div>
+</section>
