@@ -1,0 +1,74 @@
+<section class="weather-checker" aria-labelledby="checker-title">
+  <div class="weather-checker-heading">
+    <div>
+      <span class="eyebrow">PLANEJE COM CONFIANÇA</span>
+      <h2 id="checker-title">Verificador do clima para viagens</h2>
+      <p>Uma previsão, avaliada para o tipo de viagem que você quer fazer.</p>
+    </div>
+    <span class="checker-sparkle" aria-hidden="true">✦</span>
+  </div>
+
+  <div class="trip-type-list" aria-label="Tipo de viagem">
+    @for (trip of tripTypes; track trip.id) {
+      <button
+        type="button"
+        class="trip-type-button"
+        [class.trip-type-selected]="selectedTrip() === trip.id"
+        [attr.aria-pressed]="selectedTrip() === trip.id"
+        (click)="selectedTrip.set(trip.id)"
+      >
+        {{ trip.label }}
+      </button>
+    }
+  </div>
+
+  @if (days[0]; as today) {
+    <div class="verdict-card" [class]="'verdict-card ' + verdict.style">
+      <div>
+        <span class="verdict-caption">HOJE · {{ assessment(today).score }}/100</span>
+        <h3>{{ verdict.title }}</h3>
+        <p>{{ verdict.detail }}</p>
+      </div>
+      <span class="verdict-score">{{ assessment(today).score }}</span>
+    </div>
+
+    <div class="checker-insights">
+      <article class="insight-card">
+        <span class="eyebrow">O QUE ESPERAR</span>
+        <ul>
+          @for (reason of assessment(today).reasons; track reason) {
+            <li><span aria-hidden="true">•</span>{{ reason }}</li>
+          }
+        </ul>
+      </article>
+      <article class="insight-card">
+        <span class="eyebrow">NÃO ESQUEÇA</span>
+        <ul>
+          @for (item of assessment(today).packing; track item) {
+            <li><span aria-hidden="true">✓</span>{{ item }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+  }
+
+  @if (bestDay; as recommended) {
+    <div class="best-day">
+      <span class="best-day-icon" aria-hidden="true">✦</span>
+      <div>
+        <span class="eyebrow">MELHOR DIA PARA IR</span>
+        <strong>{{ dayLabel(recommended) }}</strong>
+        <span>{{ assessment(recommended).score }}/100 para {{ tripLabel(selectedTrip()) }}</span>
+      </div>
+    </div>
+  }
+
+  <div class="forecast-heading">
+    <div>
+      <span class="eyebrow">PRÓXIMOS 7 DIAS</span>
+      <h3>Previsão da semana</h3>
+    </div>
+    <span>Temperatura · chuva · vento</span>
+  </div>
+  <app-tempo-semana [days]="days" />
+</section>

@@ -1,0 +1,54 @@
+<section class="hero-shell">
+  <div class="hero">
+    <div class="hero-image" role="img" aria-label="Mar azul e casas brancas em Santorini"></div>
+    <div class="hero-content">
+      <span class="hero-kicker"><span aria-hidden="true">✦</span> VIAGENS COM MAIS POSSIBILIDADES</span>
+      <h1>Sua próxima aventura <br />começa aqui.</h1>
+      <p>Encontre lugares inesquecíveis e descubra se o clima está a seu favor antes de partir.</p>
+      <app-search-bar class="hero-search" inputId="hero-destination-search" />
+    
+    </div>
+  </div>
+</section>
+
+<section class="section-shell feature-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">VIAJE DO SEU JEITO</span>
+      <h2>Mais do que um lugar no mapa.</h2>
+    </div>
+    <p>Inspiração e informações práticas para aproveitar cada destino ao máximo.</p>
+  </div>
+  <div class="feature-grid">
+    @for (feature of features; track feature.title) {
+      <article class="feature-card">
+        <span class="feature-icon">{{ feature.icon }}</span>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="section-shell destinations-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">LUGARES PARA SONHAR</span>
+      <h2>Em alta para sua próxima viagem</h2>
+    </div>
+    <a class="text-link" routerLink="/destinos">Ver todos os destinos <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="destination-grid">
+    @for (destination of destinations; track destination.slug) {
+      <app-card-com-foto [destination]="destination" />
+    }
+  </div>
+</section>
+
+<section class="home-cta">
+  <div>
+    <span class="eyebrow">O MUNDO ESTÁ ESPERANDO</span>
+    <h2>Seu próximo capítulo<br />pode começar agora.</h2>
+  </div>
+  <a class="button button-light" routerLink="/destinos">Encontrar meu destino <span aria-hidden="true">↗</span></a>
+</section>

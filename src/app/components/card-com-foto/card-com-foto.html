@@ -1,0 +1,36 @@
+<a class="destination-card" [routerLink]="['/destino', destination.slug]">
+  <div class="destination-image-wrap">
+    <img [src]="destination.image" [alt]="'Paisagem de ' + destination.name" loading="lazy" />
+    <span class="destination-region">{{ destination.region }}</span>
+  </div>
+  <div class="destination-card-content">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h3>{{ destination.name }}</h3>
+        <p>{{ destination.country }}</p>
+      </div>
+      <div class="destination-weather">
+        @if (forecast(); as weather) {
+          <span class="weather-icon">{{ weatherIcon(weather.current.weatherCode) }}</span>
+          <strong>{{ weather.current.temperature | number: '1.0-0' }}°</strong>
+        } @else if (loading()) {
+          <span class="weather-loading" aria-label="Carregando previsão">…</span>
+        } @else {
+          <span class="weather-loading" aria-label="Previsão indisponível">—</span>
+        }
+      </div>
+    </div>
+    <p class="destination-description">{{ destination.description }}</p>
+    <div class="destination-card-bottom">
+      @if (forecast(); as weather) {
+        <span>{{ weather.days[0]?.low | number: '1.0-0' }}° / {{ weather.days[0]?.high | number: '1.0-0' }}°</span>
+        <span>☂ {{ weather.days[0]?.rainProbability }}% · ↗ {{ weather.days[0]?.windSpeed | number: '1.0-0' }} km/h</span>
+      } @else if (weatherUnavailable()) {
+        <span>Previsão temporariamente indisponível</span>
+      } @else {
+        <span>Clima em tempo real</span>
+      }
+    </div>
+    <span class="suitability-pill">{{ suitabilityLabel }}</span>
+  </div>
+</a>

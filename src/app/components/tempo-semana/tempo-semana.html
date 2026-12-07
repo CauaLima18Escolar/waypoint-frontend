@@ -1,0 +1,14 @@
+<div class="forecast-grid">
+  @for (day of days; track day.date) {
+    <article class="forecast-day">
+      <span class="forecast-weekday">{{ dayName(day.date) }}</span>
+      <span class="forecast-icon">{{ weatherIcon(day.weatherCode) }}</span>
+      <strong>{{ day.high | number: '1.0-0' }}°</strong>
+      <span class="forecast-low">{{ day.low | number: '1.0-0' }}°</span>
+      <span class="forecast-detail">☂ {{ day.rainProbability }}%</span>
+      <span class="forecast-detail">↗ {{ day.windSpeed | number: '1.0-0' }} km/h</span>
+    </article>
+  } @empty {
+    <p class="muted-copy">A previsão da semana não está disponível.</p>
+  }
+</div>
