@@ -3,7 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Destination, WeatherForecast } from '../../lib/models';
-import { WeatherService } from '../../lib/weather';
+import { WeatherService } from '../../services/weather-service';
 
 @Component({
   imports: [DecimalPipe, RouterLink],

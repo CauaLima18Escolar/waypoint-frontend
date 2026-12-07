@@ -7,12 +7,12 @@ import { WeatherPanel } from '../../components/weather-panel/weather-panel';
 import { CardAtividade } from '../../components/card-atividade/card-atividade';
 import { DESTINATIONS } from '../../lib/destinations';
 import { CityLocation, Destination, WeatherForecast } from '../../lib/models';
-import { WeatherService } from '../../lib/weather';
 import { WikipediaService } from '../../services/wikipedia-service';
 import { WikipediaSummaryResponse } from '../../models/WikipediaModels';
+import { WeatherService } from '../../services/weather-service';
+import { OpenMeteoService } from '../../services/open-meteo-service';
 
-const DEFAULT_IMAGE =
-  'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1800&q=85';
+const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1800&q=85';
 const LOCAL_INFO_FALLBACK = 'Consulte informações locais';
 
 @Component({
@@ -30,6 +30,7 @@ export class Destino implements OnInit {
 
   private readonly route = inject(ActivatedRoute);
   private readonly weatherService = inject(WeatherService);
+  private readonly openMeteoService = inject(OpenMeteoService);
   private readonly wikipediaService = inject(WikipediaService);
   private readonly destroyRef = inject(DestroyRef);
   private loadSequence = 0;
