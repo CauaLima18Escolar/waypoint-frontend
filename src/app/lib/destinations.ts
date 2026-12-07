@@ -68,7 +68,7 @@ export const DESTINATIONS: Destination[] = [
     region: 'América do Norte',
     latitude: 51.1784,
     longitude: -115.5708,
-    image: 'https://images.unsplash.com/photo-1503614472-8c93d56cd67b?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1649955092030-fb171eda019a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     description: 'Lagos glaciais e picos das Montanhas Rochosas formam um cenário para respirar fundo.',
     culture: 'A natureza dita o ritmo. Respeite as trilhas e a vida selvagem, e prepare-se para mudanças rápidas de clima.',
     attractions: ['Lake Louise', 'Moraine Lake', 'Banff Gondola'],
