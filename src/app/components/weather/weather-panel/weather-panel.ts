@@ -1,6 +1,6 @@
 import { Component, Input, signal } from '@angular/core';
 import { ForecastDay, TripType } from '../../../models/domain';
-import { assessTrip, bestTravelDay, TRIP_TYPES } from '../../../lib/trip';
+import { assessTrip, bestTravelDay, suitabilityLabel, TRIP_TYPES } from '../../../lib/trip';
 import { TempoSemana } from '../tempo-semana/tempo-semana';
 
 @Component({
@@ -29,12 +29,28 @@ export class WeatherPanel {
       return { title: 'Previsão indisponível', detail: 'Tente novamente mais tarde.', style: 'verdict-caution' };
     }
     if (assessment.suitability === 'good') {
-      return { title: 'Bom para viajar', detail: 'As condições favorecem seus planos ao ar livre.', style: 'verdict-good' };
+      return {
+        title: suitabilityLabel('good'),
+        detail: 'Ótimo dia para essa atividade de lazer.',
+        style: 'verdict-good',
+      };
     }
     if (assessment.suitability === 'avoid') {
-      return { title: 'Não recomendado', detail: 'Considere outra data ou planeje uma alternativa coberta.', style: 'verdict-avoid' };
+      return {
+        title: suitabilityLabel('avoid'),
+        detail: 'As condições pedem cuidado para essa atividade.',
+        style: 'verdict-avoid',
+      };
     }
-    return { title: 'Viaje com cautela', detail: 'Confira as condições e adapte seus planos.', style: 'verdict-caution' };
+    return {
+      title: suitabilityLabel('caution'),
+      detail: 'Dá para realizar a atividade, com alguma adaptação.',
+      style: 'verdict-caution',
+    };
+  }
+
+  protected stateLabel(day: ForecastDay): string {
+    return suitabilityLabel(this.assessment(day).suitability);
   }
 
   protected tripLabel(type: TripType): string {

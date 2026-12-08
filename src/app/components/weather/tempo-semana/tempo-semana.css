@@ -1,0 +1,7 @@
+.forecast-good { border-color: #25a56a; background: #f3fbf6; }
+.forecast-caution { border-color: #e4a62d; background: #fffaf0; }
+.forecast-avoid { border-color: #dc5364; background: #fff5f6; }
+.forecast-state { font-size: .58rem; font-weight: 700; text-align: center; }
+.forecast-good .forecast-state { color: #176d43; }
+.forecast-caution .forecast-state { color: #8b5a06; }
+.forecast-avoid .forecast-state { color: #9b3341; }

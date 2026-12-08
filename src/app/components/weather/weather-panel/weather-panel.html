@@ -53,10 +53,10 @@
   }
 
   @if (bestDay; as recommended) {
-    <div class="best-day">
+    <div class="best-day" [class]="'best-day best-day-' + assessment(recommended).suitability">
       <span class="best-day-icon" aria-hidden="true">✦</span>
       <div>
-        <span class="eyebrow">MELHOR DIA PARA IR</span>
+        <span class="eyebrow">MELHOR DIA PARA IR · {{ stateLabel(recommended) }}</span>
         <strong>{{ dayLabel(recommended) }}</strong>
         <span>{{ assessment(recommended).score }}/100 para {{ tripLabel(selectedTrip()) }}</span>
       </div>
@@ -70,5 +70,5 @@
     </div>
     <span>Temperatura · chuva · vento</span>
   </div>
-  <app-tempo-semana [days]="days" />
+  <app-tempo-semana [days]="days" [tripType]="selectedTrip()" />
 </section>

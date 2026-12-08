@@ -147,6 +147,9 @@ button { cursor: pointer; }
 .insight-card li { display: flex; gap: 8px; color: #766c82; font-size: .75rem; line-height: 1.45; }
 .insight-card li span { color: #8b5cf6; font-weight: 800; }
 .best-day { display: flex; align-items: center; gap: 13px; margin-top: 14px; border-radius: 15px; background: #f4efff; padding: 14px 16px; }
+.best-day-good { background: #eaf8f0; }
+.best-day-caution { background: #fff5df; }
+.best-day-avoid { background: #fff0f1; }
 .best-day-icon { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: white; color: #743dd0; }
 .best-day > div { display: grid; gap: 3px; }
 .best-day strong { color: #473261; font-size: .85rem; text-transform: capitalize; }

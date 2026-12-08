@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assessTrip, bestTravelDay } from './trip';
+import { assessTrip, bestTravelDay, classifyScore } from './trip';
 import { ForecastDay } from '../models/domain';
 
 const fairDay: ForecastDay = {
@@ -34,5 +34,35 @@ describe('trip suitability', () => {
     expect(assessTrip(hotSunnyDay, 'beach').score).toBeGreaterThan(
       assessTrip(hotSunnyDay, 'hiking').score,
     );
+  });
+
+  it('classifies scores as cuidado, moderado, or excelente', () => {
+    expect(classifyScore(49)).toBe('avoid');
+    expect(classifyScore(50)).toBe('caution');
+    expect(classifyScore(80)).toBe('caution');
+    expect(classifyScore(81)).toBe('good');
+
+    const excellent = assessTrip(fairDay, 'city-tour');
+    expect(excellent.score).toBeGreaterThan(80);
+    expect(excellent.suitability).toBe('good');
+
+    const moderate = assessTrip({ ...fairDay, rainProbability: 68 }, 'city-tour');
+    expect(moderate.score).toBeGreaterThan(50);
+    expect(moderate.score).toBeLessThanOrEqual(80);
+    expect(moderate.suitability).toBe('caution');
+
+    const careful = assessTrip(
+      { ...fairDay, high: 5, low: -1, rainProbability: 65, windSpeed: 40, cloudCover: 90 },
+      'hiking',
+    );
+    expect(careful.score).toBeLessThan(50);
+    expect(careful.suitability).toBe('avoid');
+  });
+
+  it('picks a safer day over a higher score made unsuitable by severe weather', () => {
+    const stormy = { ...fairDay, date: '2026-06-03', weatherCode: 95 };
+    const moderate = { ...fairDay, date: '2026-06-02', rainProbability: 68 };
+    expect(assessTrip(stormy, 'city-tour').score).toBeGreaterThan(assessTrip(moderate, 'city-tour').score);
+    expect(bestTravelDay([stormy, moderate], 'city-tour')?.date).toBe(moderate.date);
   });
 });

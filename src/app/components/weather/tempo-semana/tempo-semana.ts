@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { ForecastDay } from '../../../models/domain';
+import { ForecastDay, TripType } from '../../../models/domain';
+import { assessTrip, suitabilityLabel } from '../../../lib/trip';
 
 @Component({
   imports: [DecimalPipe],
@@ -10,6 +11,15 @@ import { ForecastDay } from '../../../models/domain';
 })
 export class TempoSemana {
   @Input({ required: true }) days: ForecastDay[] = [];
+  @Input() tripType: TripType = 'city-tour';
+
+  protected assessment(day: ForecastDay) {
+    return assessTrip(day, this.tripType);
+  }
+
+  protected stateLabel(day: ForecastDay): string {
+    return suitabilityLabel(this.assessment(day).suitability);
+  }
 
   protected dayName(date: string): string {
     const [year, month, day] = date.split('-').map(Number);

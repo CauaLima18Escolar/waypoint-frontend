@@ -95,11 +95,7 @@ export class Destino implements OnInit {
   ): Promise<[WeatherForecast, WikipediaSummaryResponse | null]> {
     return Promise.all([
       firstValueFrom(this.openMeteoService.forecast(destination.latitude, destination.longitude)),
-      firstValueFrom(
-        this.wikipediaService
-          .getCitySummary(destination.name)
-          .pipe(catchError(() => of(null))),
-      ),
+      firstValueFrom(this.wikipediaService.getCitySummary(destination.name).pipe(catchError(() => of(null)))),
     ]);
   }
 

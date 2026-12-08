@@ -48,6 +48,24 @@ export const TRIP_TYPES: { id: TripType; label: string }[] = [
   { id: 'outdoor-sports', label: 'Esportes ao ar livre' },
 ];
 
+const SUITABILITY_RANK: Record<Suitability, number> = {
+  good: 2,
+  caution: 1,
+  avoid: 0,
+};
+
+export function classifyScore(score: number): Suitability {
+  if (score > 80) return 'good';
+  if (score < 50) return 'avoid';
+  return 'caution';
+}
+
+export function suitabilityLabel(suitability: Suitability): string {
+  if (suitability === 'good') return 'Excelente';
+  if (suitability === 'caution') return 'Moderado';
+  return 'Cuidado';
+}
+
 export function assessTrip(day: ForecastDay, type: TripType): TripAssessment {
   const preference = PREFERENCES[type];
   const temperature = (day.high + day.low) / 2;
@@ -63,12 +81,8 @@ export function assessTrip(day: ForecastDay, type: TripType): TripAssessment {
       cloudScore * weights.clouds,
   );
   const thunderstorm = day.weatherCode >= 95;
-  const suitability: Suitability =
-    thunderstorm || day.windSpeed >= 60 || day.rainProbability >= 70 || score < 45
-      ? 'avoid'
-      : score >= 70
-        ? 'good'
-        : 'caution';
+  const hazardous = thunderstorm || day.windSpeed >= 60 || day.rainProbability >= 70;
+  const suitability: Suitability = hazardous ? 'avoid' : classifyScore(score);
 
   const reasons = [
     temperature >= preference.temperature[0] && temperature <= preference.temperature[1]
@@ -99,9 +113,13 @@ export function assessTrip(day: ForecastDay, type: TripType): TripAssessment {
 
 export function bestTravelDay(days: ForecastDay[], type: TripType): ForecastDay | null {
   if (days.length === 0) return null;
-  return days.reduce((best, day) =>
-    assessTrip(day, type).score > assessTrip(best, type).score ? day : best,
-  );
+  return days.reduce((best, day) => {
+    const current = assessTrip(best, type);
+    const candidate = assessTrip(day, type);
+    const rankDifference = SUITABILITY_RANK[candidate.suitability] - SUITABILITY_RANK[current.suitability];
+    if (rankDifference !== 0) return rankDifference > 0 ? day : best;
+    return candidate.score > current.score ? day : best;
+  });
 }
 
 function temperatureSuitability(temperature: number, ideal: [number, number]): number {
