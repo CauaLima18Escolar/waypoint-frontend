@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { SearchBar } from '../search-bar/search-bar';
+import { SearchBar } from '../../search-bar/search-bar';
 
 @Component({
   imports: [RouterLink, RouterLinkActive, SearchBar],

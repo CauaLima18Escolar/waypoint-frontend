@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CardComFoto } from '../../components/card-com-foto/card-com-foto';
+import { CardComFoto } from '../../components/cards/card-com-foto/card-com-foto';
 import { SearchBar } from '../../components/search-bar/search-bar';
-import { DESTINATIONS } from '../../lib/destinations';
+import { DESTINATIONS } from '../../data/destinations';
 
 @Component({
   imports: [RouterLink, CardComFoto, SearchBar],

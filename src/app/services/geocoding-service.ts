@@ -1,9 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { GeocodingResponse, GeocodingResult } from '../models/GeocodingModels';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class GeocodingService {
     private readonly GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
     private readonly httpClient = inject(HttpClient);

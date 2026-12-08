@@ -1,23 +1,23 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { EMPTY } from 'rxjs';
-import { Destinos } from './destinos';
-import { WeatherService } from '../../lib/weather';
+import { Home } from './home';
+import { OpenMeteoService } from '../../services/open-meteo-service';
 
-describe('Destinos', () => {
-  let component: Destinos;
-  let fixture: ComponentFixture<Destinos>;
+describe('Home', () => {
+  let component: Home;
+  let fixture: ComponentFixture<Home>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Destinos],
+      imports: [Home],
       providers: [
         provideRouter([]),
-        { provide: WeatherService, useValue: { forecast: () => EMPTY } },
+        { provide: OpenMeteoService, useValue: { forecast: () => EMPTY } },
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Destinos);
+    fixture = TestBed.createComponent(Home);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

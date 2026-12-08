@@ -3,13 +3,12 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, firstValueFrom, of } from 'rxjs';
-import { WeatherPanel } from '../../components/weather-panel/weather-panel';
-import { CardAtividade } from '../../components/card-atividade/card-atividade';
-import { DESTINATIONS } from '../../lib/destinations';
-import { CityLocation, Destination, WeatherForecast } from '../../lib/models';
+import { WeatherPanel } from '../../components/weather/weather-panel/weather-panel';
+import { CardAtividade } from '../../components/cards/card-atividade/card-atividade';
+import { DESTINATIONS } from '../../data/destinations';
+import { CityLocation, Destination, WeatherForecast } from '../../models/domain';
 import { WikipediaService } from '../../services/wikipedia-service';
 import { WikipediaSummaryResponse } from '../../models/WikipediaModels';
-import { WeatherService } from '../../services/weather-service';
 import { OpenMeteoService } from '../../services/open-meteo-service';
 
 const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1800&q=85';
@@ -29,7 +28,6 @@ export class Destino implements OnInit {
   protected readonly errorMessage = signal('');
 
   private readonly route = inject(ActivatedRoute);
-  private readonly weatherService = inject(WeatherService);
   private readonly openMeteoService = inject(OpenMeteoService);
   private readonly wikipediaService = inject(WikipediaService);
   private readonly destroyRef = inject(DestroyRef);
@@ -87,7 +85,7 @@ export class Destino implements OnInit {
     const curated = DESTINATIONS.find((item) => item.slug === slug.toLocaleLowerCase());
     if (curated) return curated;
 
-    const location = await firstValueFrom(this.weatherService.searchCity(this.slugToQuery(slug)));
+    const location = await firstValueFrom(this.openMeteoService.searchCity(this.slugToQuery(slug)));
     return location ? this.createCityDestination(location) : null;
   }
 
@@ -96,12 +94,8 @@ export class Destino implements OnInit {
     destination: Destination,
   ): Promise<[WeatherForecast, WikipediaSummaryResponse | null]> {
     return Promise.all([
-      firstValueFrom(this.weatherService.forecast(destination.latitude, destination.longitude)),
-      firstValueFrom(
-        this.wikipediaService
-          .getCitySummary(destination.name)
-          .pipe(catchError(() => of(null))),
-      ),
+      firstValueFrom(this.openMeteoService.forecast(destination.latitude, destination.longitude)),
+      firstValueFrom(this.wikipediaService.getCitySummary(destination.name).pipe(catchError(() => of(null)))),
     ]);
   }
 
