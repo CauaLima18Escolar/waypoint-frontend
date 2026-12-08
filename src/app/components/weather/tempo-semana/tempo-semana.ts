@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { ForecastDay } from '../../lib/models';
+import { ForecastDay } from '../../../models/domain';
 
 @Component({
   imports: [DecimalPipe],

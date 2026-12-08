@@ -2,8 +2,8 @@ import { Component, DestroyRef, Input, OnInit, inject, signal } from '@angular/c
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Destination, WeatherForecast } from '../../lib/models';
-import { WeatherService } from '../../services/weather-service';
+import { Destination, WeatherForecast } from '../../../models/domain';
+import { WeatherService } from '../../../services/weather-service';
 
 @Component({
   imports: [DecimalPipe, RouterLink],

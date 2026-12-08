@@ -1,4 +1,4 @@
-import { Destination } from './models';
+import { Destination } from '../models/domain';
 
 export const DESTINATIONS: Destination[] = [
   {

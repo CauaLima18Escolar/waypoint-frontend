@@ -1,4 +1,4 @@
-import { ForecastDay, Suitability, TripType } from './models';
+import { ForecastDay, Suitability, TripType } from '../models/domain';
 
 interface TripPreference {
   temperature: [number, number];

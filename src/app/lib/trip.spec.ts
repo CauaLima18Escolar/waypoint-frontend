@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assessTrip, bestTravelDay } from './trip';
-import { ForecastDay } from './models';
+import { ForecastDay } from '../models/domain';
 
 const fairDay: ForecastDay = {
   date: '2026-06-01',

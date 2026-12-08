@@ -1,6 +1,6 @@
 import { Component, Input, signal } from '@angular/core';
-import { ForecastDay, TripType } from '../../lib/models';
-import { assessTrip, bestTravelDay, TRIP_TYPES } from '../../lib/trip';
+import { ForecastDay, TripType } from '../../../models/domain';
+import { assessTrip, bestTravelDay, TRIP_TYPES } from '../../../lib/trip';
 import { TempoSemana } from '../tempo-semana/tempo-semana';
 
 @Component({
