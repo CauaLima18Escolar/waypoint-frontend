@@ -3,7 +3,7 @@ import { provideRouter, Router } from '@angular/router';
 import { EMPTY } from 'rxjs';
 import { App } from './app';
 import { routes } from './app.routes';
-import { WeatherService } from './lib/weather';
+import { OpenMeteoService } from './services/open-meteo-service';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -11,7 +11,7 @@ describe('App', () => {
       imports: [App],
       providers: [
         provideRouter(routes),
-        { provide: WeatherService, useValue: { forecast: () => EMPTY } },
+        { provide: OpenMeteoService, useValue: { forecast: () => EMPTY } },
       ],
     }).compileComponents();
   });

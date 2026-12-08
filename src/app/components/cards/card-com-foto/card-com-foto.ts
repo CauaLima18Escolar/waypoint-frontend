@@ -3,7 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Destination, WeatherForecast } from '../../../models/domain';
-import { WeatherService } from '../../../services/weather-service';
+import { OpenMeteoService } from '../../../services/open-meteo-service';
 
 @Component({
   imports: [DecimalPipe, RouterLink],
@@ -17,11 +17,11 @@ export class CardComFoto implements OnInit {
   protected readonly forecast = signal<WeatherForecast | null>(null);
   protected readonly loading = signal(true);
   protected readonly weatherUnavailable = signal(false);
-  private readonly weatherService = inject(WeatherService);
+  private readonly openMeteoService = inject(OpenMeteoService);
   private readonly destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
-    this.weatherService
+    this.openMeteoService
       .forecast(this.destination.latitude, this.destination.longitude)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({

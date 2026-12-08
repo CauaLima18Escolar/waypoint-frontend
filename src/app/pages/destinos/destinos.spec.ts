@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { EMPTY } from 'rxjs';
 import { Destinos } from './destinos';
-import { WeatherService } from '../../lib/weather';
+import { OpenMeteoService } from '../../services/open-meteo-service';
 
 describe('Destinos', () => {
   let component: Destinos;
@@ -13,7 +13,7 @@ describe('Destinos', () => {
       imports: [Destinos],
       providers: [
         provideRouter([]),
-        { provide: WeatherService, useValue: { forecast: () => EMPTY } },
+        { provide: OpenMeteoService, useValue: { forecast: () => EMPTY } },
       ],
     }).compileComponents();
 

@@ -24,7 +24,7 @@ Open `http://localhost:4200`. Weather and city search use the free Open-Meteo fo
 
 - `src/app/pages/` — route-level pages
 - `src/app/components/` — shared UI, grouped as `layout`, `cards`, `weather`, and `search-bar`
-- `src/app/services/` — HTTP clients for weather, geocoding, Open-Meteo, and Wikipedia
+- `src/app/services/` — HTTP clients for Open-Meteo, geocoding, and Wikipedia
 - `src/app/models/` — API response types and shared domain types
 - `src/app/data/` — curated destination catalog
 - `src/app/lib/` — trip suitability scoring

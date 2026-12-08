@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { EMPTY } from 'rxjs';
 import { CardComFoto } from './card-com-foto';
 import { DESTINATIONS } from '../../../data/destinations';
-import { WeatherService } from '../../../lib/weather';
+import { OpenMeteoService } from '../../../services/open-meteo-service';
 
 describe('CardComFoto', () => {
   let component: CardComFoto;
@@ -14,7 +14,7 @@ describe('CardComFoto', () => {
       imports: [CardComFoto],
       providers: [
         provideRouter([]),
-        { provide: WeatherService, useValue: { forecast: () => EMPTY } },
+        { provide: OpenMeteoService, useValue: { forecast: () => EMPTY } },
       ],
     }).compileComponents();
 

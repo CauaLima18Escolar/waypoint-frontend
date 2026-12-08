@@ -1,9 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { WikipediaExtractResponse, WikipediaSummaryResponse } from '../models/WikipediaModels';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class WikipediaService {
     private readonly WIKIPEDIA_REST_URL = "https://pt.wikipedia.org/api/rest_v1";
     private readonly WIKIPEDIA_ACTION_URL = "https://pt.wikipedia.org/w/api.php";
